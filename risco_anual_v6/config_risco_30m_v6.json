@@ -1,0 +1,383 @@
+{
+  "versao": 6,
+  "descricao": "versao 6: mesmo modelo e mesmas configuracoes da versao 5 (cenario F30C, rotulo e historico de 30 m do MapBiomas Fogo 5.1, uso do solo da Colecao 11, sem clima), com a area do modelo igual ao Acre pelos limites municipais do IBGE 2024, incluindo a faixa norte que ficou fora da versao 5 (a mascara antiga seguia o limite anterior a decisao do STF de 2008); mapas simplificados e distancia ate a agua derivados de novo dos recortes locais da Colecao 11; altitude do professor completada com o Copernicus DEM GLO-30 so onde faltava",
+  "pasta_professor": "Exportacao_drive_codigo_completo_risco_30m",
+  "arquivos": {
+    "cicatriz_centroides": "Cicatrizes_Fogo_Acre_Centroides_30m.tif",
+    "altitude": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m/publicos/derivados_ibge2024/Altitude_SRTM_Copernicus_Acre_30m.tif",
+    "estradas": "estradas/distancias_estradas.tif",
+    "agua": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m/publicos/derivados_ibge2024/Distancia_Agua_Acre_C11_{ano}.tif",
+    "mapbiomas": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m/publicos/derivados_ibge2024/MapBiomas_Acre_Simp_C11_{ano}.tif",
+    "mapbiomas_professor": "cobertura_distancia_dagua/Mapas_MapBiomas_Simplificado/MapBiomas_Acre_Simp_{ano}.tif",
+    "agua_professor": "cobertura_distancia_dagua/Distancia_Agua_Acre_{ano}.tif",
+    "altitude_professor": "Altitude_SRTM_Acre_30m.tif"
+  },
+  "publicos": {
+    "pasta": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m/publicos",
+    "grade_referencia": "Exportacao_drive_codigo_completo_risco_30m/cobertura_distancia_dagua/Mapas_MapBiomas_Simplificado/MapBiomas_Acre_Simp_2023.tif",
+    "colecao_cobertura": "MapBiomas Brasil, Colecao 11 de cobertura e uso da terra (1985 a 2025)",
+    "colecao_fogo": "MapBiomas Fogo, Colecao 5.1 de area queimada anual (1985 a 2025)",
+    "url_cobertura": "https://storage.googleapis.com/mapbiomas-public/initiatives/brasil/collection11/lulc/coverage/brazil_coverage/brazil_coverage-col11_{ano}.tif",
+    "url_fogo": "https://storage.googleapis.com/mapbiomas-public/initiatives/brazil/fire/collection_05_1/annual_burned/annual_burned-brazil_burned_area_{ano}.tif",
+    "anos_cobertura": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "anos_fogo": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "anos_professor": [
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023
+    ],
+    "ano_regra": 2023,
+    "threads": 8,
+    "limite_area": {
+      "arquivo": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m/publicos/ibge/AC_Municipios_2024/AC_Municipios_2024.shp",
+      "ano_classe": 2023,
+      "mascara": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m/publicos/derivados_ibge2024/mascara_ibge2024.npy",
+      "descricao": "Acre pelos 22 municipios do IBGE 2024 dissolvidos: pixels da grade de referencia com centro dentro do limite (all_touched falso) e com classe do MapBiomas simplificado da Colecao 11 em 2023; pixels fora do limite saem mesmo que estivessem na mascara do professor"
+    }
+  },
+  "fogo30": {
+    "arquivo": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m/publicos/fogo_bruto/fogo_{ano}_acre.tif",
+    "anos": [
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ]
+  },
+  "rotulo_treino": "fogo",
+  "fracao_positivos": 0.1,
+  "cicatriz_500m": "novos/Cicatrizes_Acre_2006_2025.tif",
+  "clima_diario": {
+    "precipitacao": [
+      "Precipitacao_13h_Diaria_Acre_2006_2016.tif",
+      "novos/Precipitacao_13h_Diaria_Acre_2016_2026.tif"
+    ],
+    "umidade": [
+      "Umidade_Relativa_Diaria_Acre_2006_2016.tif",
+      "novos/Umidade_Relativa_Diaria_Acre_2016_2026.tif"
+    ]
+  },
+  "clima_anual": "resultados/risco_v2/cache/clima_anual.parquet",
+  "grade_900m": "resultados/risco_v2/mapas/risco_2016_todos_RandomForest.tif",
+  "predicoes_900m": "resultados/risco_v2/predicoes/risco_celulas_2016_todos.parquet",
+  "estatica_900m": "resultados/risco_v2/cache/estatica.parquet",
+  "avaliacao_v2": "resultados/risco_v2/tabelas/avaliacao_rolante.csv",
+  "anos_mapbiomas": [
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "anos_trabalho": [
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "anos_rolantes": [
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "anos_finais": [
+    2023,
+    2024,
+    2025
+  ],
+  "anos_previsao": [
+    2026
+  ],
+  "janela_cv": {
+    "padrao": 2022
+  },
+  "recorte": null,
+  "legenda_mapbiomas": {
+    "1": "floresta",
+    "2": "formacao_natural_nao_florestal",
+    "3": "agropecuaria",
+    "4": "area_nao_vegetada",
+    "5": "agua"
+  },
+  "classe_floresta": 1,
+  "classes_desmatamento": [
+    3,
+    4
+  ],
+  "classe_agropecuaria": 3,
+  "raio_entorno_pixels": 16,
+  "janela_historico_500m": 3,
+  "historico": {
+    "teto_anos": 10,
+    "tau_anos": 3.0
+  },
+  "pre_temporada": {
+    "ultimo_mes": 6,
+    "ultimo_dia_do_ano": 181
+  },
+  "grupos": {
+    "A": [
+      "veg",
+      "dist_agua",
+      "dist_estrada",
+      "altitude",
+      "ur_media_ano",
+      "prec_acum_ano"
+    ],
+    "B": [
+      "anos_desde_ultima_queima",
+      "historico_decaido",
+      "queimou_ano_anterior",
+      "historico_entorno"
+    ],
+    "B30": [
+      "anos_desde_fogo30",
+      "historico_fogo30",
+      "queimou_ano_anterior_fogo30",
+      "entorno_fogo30"
+    ],
+    "C": [
+      "desmatamento_recente",
+      "frac_desmatamento_1km",
+      "frac_agropecuaria_1km"
+    ],
+    "F": [
+      "veg",
+      "dist_agua",
+      "dist_estrada",
+      "altitude"
+    ]
+  },
+  "cenarios": {
+    "F30C": [
+      "F",
+      "B30",
+      "C"
+    ]
+  },
+  "modelos": [
+    "XGBoost",
+    "RandomForest"
+  ],
+  "modelo_principal": "XGBoost",
+  "parametros_cenarios": {
+    "n_estimators": 400,
+    "learning_rate": 0.05,
+    "max_depth": 4,
+    "min_child_weight": 50,
+    "reg_lambda": 10.0,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "razao_por_modelo": {
+    "XGBoost": 19,
+    "RandomForest": 19,
+    "GradBoost": 4,
+    "RegLogistica": 4
+  },
+  "espacos": {
+    "XGBoost": [
+      {
+        "n_estimators": [
+          400
+        ],
+        "learning_rate": [
+          0.05
+        ],
+        "max_depth": [
+          4,
+          6
+        ],
+        "min_child_weight": [
+          50
+        ],
+        "reg_lambda": [
+          10.0
+        ],
+        "subsample": [
+          0.8
+        ],
+        "colsample_bytree": [
+          0.8
+        ],
+        "monotonia_distancias": [
+          false
+        ]
+      }
+    ],
+    "RandomForest": [
+      {
+        "n_estimators": [
+          200
+        ],
+        "max_depth": [
+          14,
+          18
+        ],
+        "min_child_weight": [
+          50
+        ],
+        "subsample": [
+          0.1
+        ],
+        "colsample_bynode": [
+          0.4
+        ],
+        "max_cached_hist_node": [
+          4096
+        ]
+      }
+    ]
+  },
+  "modelagem": {
+    "veg_categorica": true,
+    "peso_classe": "nenhum",
+    "dispositivo_xgboost": "cuda",
+    "arvores_por_lote": 4,
+    "prever_na_gpu": true
+  },
+  "calibracao": {
+    "modelos": [
+      "RandomForest"
+    ],
+    "pontos_por_ano": 2000000,
+    "anos_minimos": 2
+  },
+  "tudo": {
+    "modo": "ponderado",
+    "fracao_negativos": 0.05,
+    "dispositivo": "cpu",
+    "linhas_por_lote": 8000000,
+    "rodadas_benchmark": 10,
+    "pixels_benchmark": 40000000,
+    "bloco_pixels": 8000000,
+    "max_bin": 256,
+    "cache_no_host": false
+  },
+  "cv": {
+    "pastas": 4
+  },
+  "fracao_avaliacao": 0.1,
+  "bloco_pixels": 8000000,
+  "bloco_clima": 2000000,
+  "semente": 42,
+  "protocolo": {
+    "ano_treino": 2021,
+    "ano_teste": 2023,
+    "negativos_por_positivo": 10,
+    "limiar": 0.75,
+    "parametros": {
+      "n_estimators": 400,
+      "learning_rate": 0.05,
+      "max_depth": 6,
+      "min_child_weight": 5,
+      "reg_lambda": 10.0,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8
+    }
+  },
+  "mapas": {
+    "cortes_percentil": [
+      0,
+      50,
+      70,
+      80,
+      90,
+      95,
+      97,
+      99,
+      100
+    ],
+    "reducao": 10,
+    "recorte_lonlat": [
+      -68.15,
+      -10.15,
+      -67.55,
+      -9.8
+    ],
+    "nodata": -9999.0,
+    "suavizar_clima": {
+      "pontos": 16,
+      "fator_sigma": 1.0
+    }
+  },
+  "limite_memoria_gb": 11.0,
+  "saida": "resultados/risco_30m_v6",
+  "saida_grande": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m_v6",
+  "pasta_armazem": "C:/Users/SEU_USUARIO/PesquisaIncendio_30m_v6/armazem"
+}
